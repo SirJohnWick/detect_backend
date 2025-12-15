@@ -1,0 +1,73 @@
+
+Here’s how we structure production-grade FastAPI based GenAI systems:
+🔹 𝘀𝗿𝗰/ - 𝗖𝗼𝗿𝗲 𝗔𝗽𝗽𝗹𝗶𝗰𝗮𝘁𝗶𝗼𝗻 𝗟𝗼𝗴𝗶𝗰
+We use a layered + domain-first architecture - the same structure that powers robust ML/AI systems in production.
+
+Let’s break it down:
+1️⃣ 𝗺𝗼𝗱𝗲𝗹𝘀/
+→ SQLAlchemy ORM models
+↳ Defines your database schema: tables, types, indexes
+↳ E.g. academic paper metadata: title, authors, abstract
+
+2️⃣ 𝘀𝗰𝗵𝗲𝗺𝗮𝘀/
+→ Pydantic models for data validation
+↳ Type-safe request/response structures
+↳ Handles optional fields, default values, constraints
+
+3️⃣ 𝗿𝗼𝘂𝘁𝗲𝗿𝘀/
+→ FastAPI route definitions
+↳ Logical grouping of endpoints (e.g., /search, /upload)
+↳ Auto-generates clean Swagger/OpenAPI docs
+✅ Exposes your system cleanly to devs, tools, and UIs.
+
+4️⃣ 𝗿𝗲𝗽𝗼𝘀𝗶𝘁𝗼𝗿𝗶𝗲𝘀/
+→ DB interaction layer
+↳ Clean abstraction over SQL queries
+↳ Makes business logic readable + testable
+✅ No raw SQL scattered in your app. Easy to test and evolve.
+
+5️⃣ 𝘀𝗲𝗿𝘃𝗶𝗰𝗲𝘀/ - The brain of your application
+→ Logic organized by domain, not just CRUD
+e.g.:
+↳ opensearch/ → Hybrid retrieval logic
+✅ Modular by design: swap, extend, or evolve features without chaos.
+
+6️⃣ 𝗱𝗯/
+→ Database engine config
+↳ Connection pooling, retry logic, async sessions
+✅ Rock-solid DB handling. No “random connection errors” in prod.
+
+7️⃣ 𝗺𝗮𝗶𝗻.𝗽𝘆
+→ FastAPI entry point
+↳ Imports routes, applies middlewares, sets up CORS + logging
+✅ Single source of truth for app startup.
+
+8️⃣ 𝗺𝗶𝗱𝗱𝗹𝗲𝘄𝗮𝗿𝗲𝘀.𝗽𝘆 / 𝗲𝘅𝗰𝗲𝗽𝘁𝗶𝗼𝗻𝘀.𝗽𝘆
+→ Reliability and observability layer
+↳ Logs tracebacks
+↳ Converts random errors into structured API messages
+✅ Debugging and monitoring become predictable.
+
+🔹 𝗕𝗲𝘆𝗼𝗻𝗱 𝘀𝗿𝗰/: 𝗜𝗻𝗳𝗿𝗮 + 𝗧𝗼𝗼𝗹𝗶𝗻𝗴
+1️⃣ 𝗗𝗼𝗰𝗸𝗲𝗿𝗳𝗶𝗹𝗲 + 𝗰𝗼𝗺𝗽𝗼𝘀𝗲.𝘆𝗺𝗹
+→ One-line infra bootstrapping:
+↳ Starts: FastAPI, PostgreSQL, OpenSearch, Airflow, Ollama
+✅ Works on every machine. No setup nightmares.
+
+2️⃣ 𝗠𝗮𝗸𝗲𝗳𝗶𝗹𝗲
+→ Simplifies commands like:
+↳ make test, make lint, make up, etc.
+✅ Standardized developer workflows.
+
+3️⃣ 𝗽𝗿𝗲-𝗰𝗼𝗺𝗺𝗶𝘁-𝗰𝗼𝗻𝗳𝗶𝗴 . 𝘆𝗮𝗺𝗹
+→ Linting + formatting (Ruff, Black, isort)
+→ Prevents bad code from being committed
+✅ Clean code. Enforced automatically.
+
+4️⃣ 𝘁𝗲𝘀𝘁𝘀/
+→ Pytest structure
+↳ Unit tests with fixtures and mocks
+✅ You can confidently refactor without breaking things.
+
+5️⃣ 𝗻𝗼𝘁𝗲𝗯𝗼𝗼𝗸𝘀/
+→ Analysis or test notebooks

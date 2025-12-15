@@ -1,0 +1,25 @@
+version: '3.8'
+
+services:
+  nrc-detection-api:
+    build: .
+    container_name: nrc-detection-api
+    ports:
+      - "8000:8000"
+    environment:
+      - APP_NAME=NRC Detection API
+      - APP_VERSION=1.0.0
+      - DEBUG=False
+      - MODEL_PATH=nrcDetect.pt
+      - CONFIDENCE_THRESHOLD=0.9
+      - HOST=0.0.0.0
+      - PORT=8000
+    volumes:
+      - ./nrcDetect.pt:/app/nrcDetect.pt:ro
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8000/api/v1/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 10s
